@@ -1,7 +1,7 @@
 const {test, expect, request} = require('@playwright/test');
-const {APiUtils} = require('../utils/APiUtils');
-const loginPayLoad = {userEmail:"anshika@gmail.com",userPassword:"Iamking@000"};
-const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:"67a8dde5c0d3e6622a297cc8"}]};
+const { APiUtils } = require('./APiUtils');
+const loginPayLoad = { userEmail: "sethan15@hotmail.com", userPassword: "Chennai@143" };
+const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:"697313b7c941646b7ab15f18"}]};
  
  
 let response;

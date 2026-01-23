@@ -5,17 +5,17 @@ var _require = require('@playwright/test'),
     expect = _require.expect,
     request = _require.request;
 
-var _require2 = require('../utils/APiUtils'),
+var _require2 = require('./APiUtils'),
     APiUtils = _require2.APiUtils;
 
 var loginPayLoad = {
-  userEmail: "anshika@gmail.com",
-  userPassword: "Iamking@000"
+  userEmail: "sethan15@hotmail.com",
+  userPassword: "Chennai@143"
 };
 var orderPayLoad = {
   orders: [{
     country: "Cuba",
-    productOrderedId: "67a8dde5c0d3e6622a297cc8"
+    productOrderedId: "697313b7c941646b7ab15f18"
   }]
 };
 var response;
