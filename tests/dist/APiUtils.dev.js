@@ -6,17 +6,17 @@ function _defineProperties(target, props) { for (var i = 0; i < props.length; i+
 
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); return Constructor; }
 
-var ApiUtils =
+var APiUtils =
 /*#__PURE__*/
 function () {
-  function ApiUtils(apiContext, loginPayLoad) {
-    _classCallCheck(this, ApiUtils);
+  function APiUtils(apiContext, loginPayLoad) {
+    _classCallCheck(this, APiUtils);
 
     this.apiContext = apiContext;
     this.loginPayLoad = loginPayLoad;
   }
 
-  _createClass(ApiUtils, [{
+  _createClass(APiUtils, [{
     key: "getToken",
     value: function getToken() {
       var loginResponse, loginResponseJson, token;
@@ -91,9 +91,9 @@ function () {
     }
   }]);
 
-  return ApiUtils;
+  return APiUtils;
 }();
 
 module.exports = {
-  ApiUtils: ApiUtils
+  APiUtils: APiUtils
 };

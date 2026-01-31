@@ -5,8 +5,8 @@ var _require = require('@playwright/test'),
     expect = _require.expect,
     request = _require.request;
 
-var _require2 = require('d:/Playright_Tutorial/Playwright2025/tests/APiUtils'),
-    ApiUtils = _require2.ApiUtils;
+var _require2 = require('./APiUtils'),
+    APiUtils = _require2.APiUtils;
 
 var loginPayLoad = {
   userEmail: "sethan15@hotmail.com",
@@ -15,7 +15,7 @@ var loginPayLoad = {
 var orderPayLoad = {
   orders: [{
     country: "Cuba",
-    productOrderedId: "69736d11c941646b7ab25055"
+    productOrderedId: "69738a8ac9416467ab2a83b"
   }]
 };
 var response;
@@ -30,7 +30,7 @@ test.beforeAll(function _callee() {
 
         case 2:
           apiContext = _context.sent;
-          apiUtils = new ApiUtils(apiContext, loginPayLoad);
+          apiUtils = new APiUtils(apiContext, loginPayLoad);
           _context.next = 6;
           return regeneratorRuntime.awrap(apiUtils.createOrder(orderPayLoad));
 
@@ -118,13 +118,14 @@ test('@API Place the order', function _callee2(_ref) {
 
         case 30:
           orderIdDetails = _context2.sent;
-          console.log(orderIdDetails);
+          //await page.pause();
           expect(response.orderId.includes(orderIdDetails)).toBeTruthy();
 
-        case 33:
+        case 32:
         case "end":
           return _context2.stop();
       }
     }
   });
-});
+}); //Verify if order created is showing in history page
+// Precondition - create order -

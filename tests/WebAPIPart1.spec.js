@@ -1,14 +1,14 @@
 const {test, expect, request} = require('@playwright/test');
-const { ApiUtils } = require('d:/Playright_Tutorial/Playwright2025/tests/APiUtils');
-const loginPayLoad = { userEmail: "sethan15@hotmail.com", userPassword: "Chennai@143" };
-const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:"69736d11c941646b7ab25055"}]};
+const {APiUtils} = require('./APiUtils');
+const loginPayLoad = {userEmail:"sethan15@hotmail.com",userPassword:"Chennai@143"};
+const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:"69738a8ac9416467ab2a83b"}]};
  
  
 let response;
 test.beforeAll( async()=>
 {
    const apiContext = await request.newContext();
-   const apiUtils = new ApiUtils(apiContext,loginPayLoad);
+   const apiUtils = new APiUtils(apiContext,loginPayLoad);
    response =  await apiUtils.createOrder(orderPayLoad);
  
 })
@@ -17,12 +17,13 @@ test.beforeAll( async()=>
 //create order is success
 test('@API Place the order', async ({page})=>
 { 
-    await page.addInitScript(value => { 
+    await page.addInitScript(value => {
+ 
         window.localStorage.setItem('token',value);
     }, response.token );
 await page.goto("https://rahulshettyacademy.com/client");
-await page.locator("button[routerlink*='myorders']").click();
-await page.locator("tbody").waitFor();
+ await page.locator("button[routerlink*='myorders']").click();
+ await page.locator("tbody").waitFor();
 const rows = await page.locator("tbody tr");
  
  
@@ -36,8 +37,10 @@ for(let i =0; i<await rows.count(); ++i)
    }
 }
 const orderIdDetails =await page.locator(".col-text").textContent();
-console.log(orderIdDetails);
+//await page.pause();
 expect(response.orderId.includes(orderIdDetails)).toBeTruthy();
  
 });
  
+//Verify if order created is showing in history page
+// Precondition - create order -

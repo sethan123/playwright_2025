@@ -1,4 +1,4 @@
-class ApiUtils {
+class APiUtils {
     constructor(apiContext, loginPayLoad) {
         this.apiContext = apiContext;
         this.loginPayLoad = loginPayLoad;
@@ -34,4 +34,6 @@ class ApiUtils {
     }
 }
  
-module.exports = { ApiUtils };
+module.exports = { APiUtils };
+ 
+ 
