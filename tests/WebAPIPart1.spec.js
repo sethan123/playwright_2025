@@ -1,17 +1,23 @@
 const {test, expect, request} = require('@playwright/test');
 const {APiUtils} = require('./APiUtils');
 const loginPayLoad = {userEmail:"sethan15@hotmail.com",userPassword:"Chennai@143"};
-const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:"69738a8ac9416467ab2a83b"}]};
+const orderPayLoad = {orders:[{country:"Cuba",productOrderedId:""}]};
  
  
 let response;
-test.beforeAll( async()=>
-{
-   const apiContext = await request.newContext();
-   const apiUtils = new APiUtils(apiContext,loginPayLoad);
-   response =  await apiUtils.createOrder(orderPayLoad);
- 
-})
+test.beforeAll(async () => {
+    const apiContext = await request.newContext();
+    const apiUtils = new APiUtils(apiContext, loginPayLoad);
+    
+    // Get valid products first
+    const token = await apiUtils.getToken();
+    const products = await apiUtils.getProducts(token);
+    
+    // Use the first product's ID
+    orderPayLoad.orders[0].productOrderedId = products[0]._id;
+    
+    response = await apiUtils.createOrder(orderPayLoad);
+});
  
  
 //create order is success

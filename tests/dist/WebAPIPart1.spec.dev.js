@@ -15,12 +15,12 @@ var loginPayLoad = {
 var orderPayLoad = {
   orders: [{
     country: "Cuba",
-    productOrderedId: "69738a8ac9416467ab2a83b"
+    productOrderedId: ""
   }]
 };
 var response;
 test.beforeAll(function _callee() {
-  var apiContext, apiUtils;
+  var apiContext, apiUtils, token, products;
   return regeneratorRuntime.async(function _callee$(_context) {
     while (1) {
       switch (_context.prev = _context.next) {
@@ -30,14 +30,27 @@ test.beforeAll(function _callee() {
 
         case 2:
           apiContext = _context.sent;
-          apiUtils = new APiUtils(apiContext, loginPayLoad);
+          apiUtils = new APiUtils(apiContext, loginPayLoad); // Get valid products first
+
           _context.next = 6;
-          return regeneratorRuntime.awrap(apiUtils.createOrder(orderPayLoad));
+          return regeneratorRuntime.awrap(apiUtils.getToken());
 
         case 6:
+          token = _context.sent;
+          _context.next = 9;
+          return regeneratorRuntime.awrap(apiUtils.getProducts(token));
+
+        case 9:
+          products = _context.sent;
+          // Use the first product's ID
+          orderPayLoad.orders[0].productOrderedId = products[0]._id;
+          _context.next = 13;
+          return regeneratorRuntime.awrap(apiUtils.createOrder(orderPayLoad));
+
+        case 13:
           response = _context.sent;
 
-        case 7:
+        case 14:
         case "end":
           return _context.stop();
       }
