@@ -9,7 +9,10 @@ const config =({
   expect: {
     timeout: 5000
   },
-  reporter: 'html',
+ reporter: [
+  ['html'],
+  ['playwright-allure'],
+],
   projects: [
     { use: {
     browserName: 'chromium',  
